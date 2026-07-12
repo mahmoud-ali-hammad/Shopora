@@ -17,9 +17,9 @@
 			<div class="col-lg-4 col-md-6 text-center">
 				<div class="single-product-item">
 					<div class="product-image">
-						<img src="{{ asset($category->imgpath) }}" alt="{{ $category->name }}">
+						<a href="{{ route('categories.show', $category) }}"><img src="{{ asset($category->imgpath) }}" alt="{{ $category->name }}"></a>
 					</div>
-					<h3>{{ $category->name }}</h3>
+					<h3><a href="{{ route('categories.show', $category) }}">{{ $category->name }}</a></h3>
 					<p>{{ $category->description }}</p>
 				</div>
 			</div>

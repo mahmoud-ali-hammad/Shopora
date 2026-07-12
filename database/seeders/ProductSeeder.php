@@ -57,6 +57,14 @@ class ProductSeeder extends Seeder
                 'imgpath' => 'assets/img/products/womens-dress.jpg',
             ],
             [
+                'name' => 'Fresh Produce Box',
+                'description' => 'Assorted fresh fruits and vegetables.',
+                'price' => 18.50,
+                'category_id' => $categories['Fresh Foods'] ?? 5,
+                'quantity' => 45,
+                'imgpath' => 'assets/img/categories/fresh-foods.jpg',
+            ],
+            [
                 'name' => 'Grocery Pack',
                 'description' => 'Assorted packaged food essentials for home.',
                 'price' => 24.99,
