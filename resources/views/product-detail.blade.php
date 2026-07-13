@@ -30,7 +30,30 @@
 							Out of stock
 						@endif
 					</p>
+
+					@if (session('success'))
+						<div class="alert alert-success">{{ session('success') }}</div>
+					@endif
+					@if (session('error'))
+						<div class="alert alert-danger">{{ session('error') }}</div>
+					@endif
+
 					<div class="single-product-form">
+						@auth
+							@if (auth()->user()->isClient() && $product->quantity > 0)
+								<form method="POST" action="{{ route('cart.store', $product) }}" class="d-inline-flex align-items-center flex-wrap" style="gap: 10px;">
+									@csrf
+									<input type="number" name="quantity" min="1" max="{{ $product->quantity }}" value="1" style="width: 80px;">
+									<button type="submit" class="cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+								</form>
+							@elseif (auth()->user()->isClient())
+								<span class="text-muted">Out of stock</span>
+							@endif
+						@else
+							@if ($product->quantity > 0)
+								<a href="{{ route('login') }}" class="cart-btn"><i class="fas fa-shopping-cart"></i> Login to Add to Cart</a>
+							@endif
+						@endauth
 						<a href="{{ route('products.index') }}" class="boxed-btn">Back to Products</a>
 						@if ($product->category)
 							<a href="{{ route('categories.show', $product->category) }}" class="boxed-btn">
