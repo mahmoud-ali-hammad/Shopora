@@ -62,6 +62,24 @@
 								<li class="current-list-item"><a href="{{ url('/') }}">Home</a></li>
 								<li><a href="{{ route('products.index') }}">Products</a></li>
 								<li><a href="{{ route('categories.index') }}">Categories</a></li>
+								@auth
+									@if (auth()->user()->isClient())
+										<li><a href="{{ route('profile.show') }}">Profile</a></li>
+									@elseif (auth()->user()->isAdmin())
+										<li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+									@elseif (auth()->user()->isSuperAdmin())
+										<li><a href="{{ route('super-admin.admins.index') }}">Admins</a></li>
+									@endif
+									<li>
+										<form method="POST" action="{{ route('logout') }}" class="d-inline">
+											@csrf
+											<button type="submit" class="btn btn-link p-0" style="color: inherit; text-decoration: none;">Logout</button>
+										</form>
+									</li>
+								@else
+									<li><a href="{{ route('login') }}">Login</a></li>
+									<li><a href="{{ route('register') }}">Register</a></li>
+								@endauth
 								<li>
 									<div class="header-icons">
 										<a class="shopping-cart" href="cart.html"><i class="fas fa-shopping-cart"></i></a>
