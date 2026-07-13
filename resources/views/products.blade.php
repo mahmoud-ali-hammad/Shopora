@@ -27,6 +27,15 @@
 					<p class="product-price"><span>{{ $product->category->name ?? '' }}</span> ${{ number_format($product->price, 2) }}</p>
 					<p>{{ $product->description }}</p>
 					<a href="{{ route('products.show', $product) }}" class="cart-btn">View details</a>
+					@auth
+						@if (auth()->user()->isClient() && $product->quantity > 0)
+							<form method="POST" action="{{ route('cart.store', $product) }}" class="d-inline mt-2">
+								@csrf
+								<input type="hidden" name="quantity" value="1">
+								<button type="submit" class="cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+							</form>
+						@endif
+					@endauth
 				</div>
 			</div>
 			@empty

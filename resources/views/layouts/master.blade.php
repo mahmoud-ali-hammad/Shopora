@@ -30,7 +30,39 @@
 	<link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
 	<!-- responsive -->
 	<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
-
+	<style>
+		button.cart-btn {
+			background-color: #F28123;
+			color: #fff;
+			border: none;
+			padding: 10px 20px;
+			display: inline-block;
+			border-radius: 50px;
+			font-weight: 600;
+			cursor: pointer;
+		}
+		button.cart-btn:hover {
+			background-color: #051922;
+			color: #F28123;
+		}
+		.shopping-cart {
+			position: relative;
+		}
+		.cart-count {
+			position: absolute;
+			top: -8px;
+			right: -10px;
+			background: #F28123;
+			color: #fff;
+			border-radius: 50%;
+			font-size: 11px;
+			min-width: 18px;
+			height: 18px;
+			line-height: 18px;
+			text-align: center;
+			padding: 0 4px;
+		}
+	</style>
 </head>
 <body>
 	
@@ -82,7 +114,20 @@
 								@endauth
 								<li>
 									<div class="header-icons">
-										<a class="shopping-cart" href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+										@auth
+											@if (auth()->user()->isClient())
+												<a class="shopping-cart" href="{{ route('cart.index') }}">
+													<i class="fas fa-shopping-cart"></i>
+													@if (($cartCount ?? 0) > 0)
+														<span class="cart-count">{{ $cartCount }}</span>
+													@endif
+												</a>
+											@endif
+										@else
+											<a class="shopping-cart" href="{{ route('login') }}" title="Login to view cart">
+												<i class="fas fa-shopping-cart"></i>
+											</a>
+										@endauth
 										<a class="mobile-hide search-bar-icon" href="#"><i class="fas fa-search"></i></a>
 									</div>
 								</li>
