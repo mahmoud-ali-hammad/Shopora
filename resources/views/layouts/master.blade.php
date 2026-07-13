@@ -7,7 +7,7 @@
 	<meta name="description" content="Shopora — shop electronics, clothing, and foods in one place.">
 
 	<!-- title -->
-	<title>Shopora</title>
+	<title>{{ isset($title) ? $title.' | Shopora' : 'Shopora' }}</title>
 
 	<!-- favicon -->
 	<link rel="shortcut icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
@@ -61,7 +61,25 @@
 							<ul>
 								<li class="current-list-item"><a href="{{ url('/') }}">Home</a></li>
 								<li><a href="{{ route('products.index') }}">Products</a></li>
-								<li><a href="{{ route('category.index') }}">Categories</a></li>
+								<li><a href="{{ route('categories.index') }}">Categories</a></li>
+								@auth
+									@if (auth()->user()->isClient())
+										<li><a href="{{ route('profile.show') }}">Profile</a></li>
+									@elseif (auth()->user()->isAdmin())
+										<li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+									@elseif (auth()->user()->isSuperAdmin())
+										<li><a href="{{ route('super-admin.admins.index') }}">Admins</a></li>
+									@endif
+									<li>
+										<form method="POST" action="{{ route('logout') }}" class="d-inline">
+											@csrf
+											<button type="submit" class="btn btn-link p-0" style="color: inherit; text-decoration: none;">Logout</button>
+										</form>
+									</li>
+								@else
+									<li><a href="{{ route('login') }}">Login</a></li>
+									<li><a href="{{ route('register') }}">Register</a></li>
+								@endauth
 								<li>
 									<div class="header-icons">
 										<a class="shopping-cart" href="cart.html"><i class="fas fa-shopping-cart"></i></a>
@@ -112,7 +130,7 @@
 								<h1>Tech & Gadgets for Everyday Life</h1>
 								<div class="hero-btns">
 									<a href="{{ route('products.index') }}" class="boxed-btn">Shop Electronics</a>
-									<a href="{{ route('category.index') }}" class="bordered-btn">Browse Categories</a>
+									<a href="{{ route('categories.index') }}" class="bordered-btn">Browse Categories</a>
 								</div>
 							</div>
 						</div>
@@ -131,7 +149,7 @@
 								<h1>Clothes for Men & Women</h1>
 								<div class="hero-btns">
 									<a href="{{ route('products.index') }}" class="boxed-btn">Shop Clothing</a>
-									<a href="{{ route('category.index') }}" class="bordered-btn">View Categories</a>
+									<a href="{{ route('categories.index') }}" class="bordered-btn">View Categories</a>
 								</div>
 							</div>
 						</div>
@@ -150,7 +168,7 @@
 								<h1>Foods for Your Daily Needs</h1>
 								<div class="hero-btns">
 									<a href="{{ route('products.index') }}" class="boxed-btn">Shop Foods</a>
-									<a href="{{ route('category.index') }}" class="bordered-btn">Explore More</a>
+									<a href="{{ route('categories.index') }}" class="bordered-btn">Explore More</a>
 								</div>
 							</div>
 						</div>
@@ -190,7 +208,7 @@
 						<ul>
 							<li><a href="{{ url('/') }}">Home</a></li>
 							<li><a href="{{ route('products.index') }}">Products</a></li>
-							<li><a href="{{ route('category.index') }}">Categories</a></li>
+							<li><a href="{{ route('categories.index') }}">Categories</a></li>
 						</ul>
 					</div>
 				</div>
