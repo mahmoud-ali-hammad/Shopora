@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Client\ProfileController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SuperAdmin\AdminController as SuperAdminAdminController;
 use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
@@ -37,14 +38,15 @@ Route::middleware(['auth', 'role:'.UserRole::Client->value])->group(function () 
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
 });
 
-// Placeholder routes so role-based redirects resolve until dashboards are built
 Route::middleware(['auth', 'role:'.UserRole::SuperAdmin->value])
-    ->get('/super-admin/admins', fn () => view('auth.placeholder', [
-        'title' => 'Manage Admins',
-        'heading' => 'Super Admin',
-        'message' => 'Admin management is coming next.',
-    ]))
-    ->name('super-admin.admins.index');
+    ->prefix('super-admin')
+    ->name('super-admin.')
+    ->group(function () {
+        Route::get('/admins', [SuperAdminAdminController::class, 'index'])->name('admins.index');
+        Route::get('/admins/create', [SuperAdminAdminController::class, 'create'])->name('admins.create');
+        Route::post('/admins', [SuperAdminAdminController::class, 'store'])->name('admins.store');
+        Route::delete('/admins/{admin}', [SuperAdminAdminController::class, 'destroy'])->name('admins.destroy');
+    });
 
 Route::middleware(['auth', 'role:'.UserRole::Admin->value])
     ->get('/admin/dashboard', fn () => view('auth.placeholder', [
