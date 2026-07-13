@@ -1,6 +1,9 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -49,9 +52,10 @@ Route::middleware(['auth', 'role:'.UserRole::SuperAdmin->value])
     });
 
 Route::middleware(['auth', 'role:'.UserRole::Admin->value])
-    ->get('/admin/dashboard', fn () => view('auth.placeholder', [
-        'title' => 'Admin Dashboard',
-        'heading' => 'Admin Dashboard',
-        'message' => 'Dashboard tools are coming next.',
-    ]))
-    ->name('admin.dashboard');
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::resource('categories', AdminCategoryController::class)->except(['show']);
+        Route::resource('products', AdminProductController::class)->except(['show']);
+    });
