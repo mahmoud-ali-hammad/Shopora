@@ -21,6 +21,7 @@ class CategoryController extends Controller
         $products = $category->products;
 
         return view('category-products', [
+            'title' => $category->name,
             'category' => $category,
             'products' => $products,
         ]);

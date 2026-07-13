@@ -10,9 +10,18 @@ class ProductController extends Controller
     {
         $products = Product::with('category')->get();
 
-        return view('product', [
+        return view('products', [
             'title' => 'Products',
             'products' => $products,
+        ]);
+    }
+    public function show(Product $product)
+    {
+        $product->load('category');
+
+        return view('product-detail', [
+            'title' => 'Product Detail',
+            'product' => $product,
         ]);
     }
 }

@@ -17,17 +17,22 @@
 			<div class="col-lg-4 col-md-6 text-center">
 				<div class="single-product-item">
 					<div class="product-image">
-						<img src="{{ asset($product->imgpath) }}" alt="{{ $product->name }}">
+						<a href="{{ route('products.show', $product) }}">
+							<img src="{{ asset($product->imgpath) }}" alt="{{ $product->name }}">
+						</a>
 					</div>
-					<h3>{{ $product->name }}</h3>
+					<h3>
+						<a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+					</h3>
 					<p class="product-price">${{ number_format($product->price, 2) }}</p>
 					<p>{{ $product->description }}</p>
+					<a href="{{ route('products.show', $product) }}" class="cart-btn">View details</a>
 				</div>
 			</div>
 			@empty
 			<div class="col-12 text-center">
 				<p>No products found in this category.</p>
-				<a href="{{ route('category.index') }}" class="boxed-btn">Back to Categories</a>
+				<a href="{{ route('categories.index') }}" class="boxed-btn">Back to Categories</a>
 			</div>
 			@endforelse
 		</div>

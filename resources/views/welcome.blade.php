@@ -15,17 +15,21 @@
 		</div>
 
 		<div class="row">
-		@foreach ($categories as $category)
-		<div class="col-lg-4 col-md-6 text-center">
-			<div class="single-product-item">
-				<div class="product-image">
-					<a href="{{ route('categories.show', $category) }}"><img src="{{ asset($category->imgpath) }}" alt="{{ $category->name }}"></a>
+			@forelse ($categories as $category)
+			<div class="col-lg-4 col-md-6 text-center">
+				<div class="single-product-item">
+					<div class="product-image">
+						<a href="{{ route('categories.show', $category) }}"><img src="{{ asset($category->imgpath) }}" alt="{{ $category->name }}"></a>
+					</div>
+					<h3><a href="{{ route('categories.show', $category) }}">{{ $category->name }}</a></h3>
+					<p>{{ $category->description }}</p>
 				</div>
-				<h3><a href="{{ route('categories.show', $category) }}">{{ $category->name }}</a></h3>
-				<p>{{ $category->description }}</p>
 			</div>
-		</div>
-		@endforeach
+			@empty
+			<div class="col-12 text-center">
+				<p>No categories found.</p>
+			</div>
+			@endforelse
 		</div>
 	</div>
 </div>
