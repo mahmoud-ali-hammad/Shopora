@@ -28,8 +28,10 @@
 						@endforeach
 					</ul>
 
-					<div class="single-product-form mt-4">
-						<a href="{{ route('products.index') }}" class="boxed-btn">Continue Shopping</a>
+<div class="single-product-form mt-4">
+						<a href="{{ route('orders.show', $order) }}" class="boxed-btn">View Order</a>
+						<a href="{{ route('orders.index') }}" class="boxed-btn">My Orders</a>
+						<a href="{{ route('products.index') }}" class="bordered-btn">Continue Shopping</a>
 					</div>
 				</div>
 			</div>

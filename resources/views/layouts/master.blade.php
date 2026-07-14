@@ -96,6 +96,7 @@
 								<li><a href="{{ route('categories.index') }}">Categories</a></li>
 								@auth
 									@if (auth()->user()->isClient())
+										<li><a href="{{ route('orders.index') }}">Orders</a></li>
 										<li><a href="{{ route('profile.show') }}">Profile</a></li>
 									@elseif (auth()->user()->isAdmin())
 										<li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
