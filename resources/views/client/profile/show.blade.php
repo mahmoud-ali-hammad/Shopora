@@ -19,6 +19,7 @@
 					<p><strong>Email:</strong> {{ $user->email }}</p>
 					<p><strong>Member since:</strong> {{ $user->created_at->format('M d, Y') }}</p>
 					<div class="single-product-form mt-4">
+						<a href="{{ route('orders.index') }}" class="boxed-btn">My Orders</a>
 						<a href="{{ route('profile.edit') }}" class="boxed-btn">Edit Profile</a>
 						<form method="POST" action="{{ route('logout') }}" class="d-inline">
 							@csrf

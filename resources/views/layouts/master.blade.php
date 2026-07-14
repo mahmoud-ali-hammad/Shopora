@@ -96,6 +96,7 @@
 								<li><a href="{{ route('categories.index') }}">Categories</a></li>
 								@auth
 									@if (auth()->user()->isClient())
+										<li><a href="{{ route('orders.index') }}">Orders</a></li>
 										<li><a href="{{ route('profile.show') }}">Profile</a></li>
 									@elseif (auth()->user()->isAdmin())
 										<li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
@@ -152,8 +153,10 @@
 					<div class="search-bar">
 						<div class="search-bar-tablecell">
 							<h3>Search For:</h3>
-							<input type="text" placeholder="Keywords">
-							<button type="submit">Search <i class="fas fa-search"></i></button>
+							<form method="GET" action="{{ route('products.index') }}">
+								<input type="text" name="q" placeholder="Keywords" value="{{ request('q') }}" required>
+								<button type="submit">Search <i class="fas fa-search"></i></button>
+							</form>
 						</div>
 					</div>
 				</div>
