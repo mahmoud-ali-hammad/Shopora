@@ -113,6 +113,7 @@
 							</tbody>
 						</table>
 						<div class="cart-buttons mt-3">
+							<a href="{{ route('checkout.create') }}" class="boxed-btn">Proceed to Checkout</a>
 							<a href="{{ route('products.index') }}" class="boxed-btn black">Continue Shopping</a>
 						</div>
 					</div>
