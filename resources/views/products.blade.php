@@ -6,9 +6,55 @@
 		<div class="row">
 			<div class="col-lg-8 offset-lg-2 text-center">
 				<div class="section-title">
-					<h3><span class="orange-text">All</span> Products</h3>
-					<p>Browse products from shoporaDb.</p>
+					<h3>
+						@if ($search !== '')
+							<span class="orange-text">Search</span> Results
+						@else
+							<span class="orange-text">All</span> Products
+						@endif
+					</h3>
+					<p>
+						@if ($search !== '')
+							Showing results for "{{ $search }}" ({{ $products->count() }} found).
+						@else
+							Browse products from shoporaDb.
+						@endif
+					</p>
 				</div>
+			</div>
+		</div>
+
+		<div class="row mb-4">
+			<div class="col-lg-10 offset-lg-1">
+				<form method="GET" action="{{ route('products.index') }}" class="row align-items-end">
+					<div class="col-md-4 mb-2">
+						<label for="q">Search</label>
+						<input id="q" type="text" name="q" class="form-control" value="{{ $search }}" placeholder="Product name or description">
+					</div>
+					<div class="col-md-3 mb-2">
+						<label for="category">Category</label>
+						<select id="category" name="category" class="form-control">
+							<option value="">All categories</option>
+							@foreach ($categories as $category)
+								<option value="{{ $category->id }}" @selected((string) $selectedCategory === (string) $category->id)>
+									{{ $category->name }}
+								</option>
+							@endforeach
+						</select>
+					</div>
+					<div class="col-md-3 mb-2">
+						<label for="sort">Sort by</label>
+						<select id="sort" name="sort" class="form-control">
+							<option value="latest" @selected($sort === 'latest')>Newest</option>
+							<option value="name" @selected($sort === 'name')>Name</option>
+							<option value="price_asc" @selected($sort === 'price_asc')>Price: low to high</option>
+							<option value="price_desc" @selected($sort === 'price_desc')>Price: high to low</option>
+						</select>
+					</div>
+					<div class="col-md-2 mb-2">
+						<button type="submit" class="boxed-btn w-100">Filter</button>
+					</div>
+				</form>
 			</div>
 		</div>
 
@@ -40,7 +86,8 @@
 			</div>
 			@empty
 			<div class="col-12 text-center">
-				<p>No products found.</p>
+				<p>No products found{{ $search !== '' ? ' for your search' : '' }}.</p>
+				<a href="{{ route('products.index') }}" class="boxed-btn">Clear filters</a>
 			</div>
 			@endforelse
 		</div>

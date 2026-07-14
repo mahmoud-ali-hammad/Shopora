@@ -153,8 +153,10 @@
 					<div class="search-bar">
 						<div class="search-bar-tablecell">
 							<h3>Search For:</h3>
-							<input type="text" placeholder="Keywords">
-							<button type="submit">Search <i class="fas fa-search"></i></button>
+							<form method="GET" action="{{ route('products.index') }}">
+								<input type="text" name="q" placeholder="Keywords" value="{{ request('q') }}" required>
+								<button type="submit">Search <i class="fas fa-search"></i></button>
+							</form>
 						</div>
 					</div>
 				</div>
